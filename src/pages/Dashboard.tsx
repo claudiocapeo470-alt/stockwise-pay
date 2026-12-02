@@ -34,35 +34,34 @@ export default function Dashboard() {
   // Mobile: owners get summary cards + grid
   if (isMobile && !isEmployee) {
     return (
-      <div className="flex flex-col gap-4 h-[calc(100dvh-10.25rem)] min-h-0 overflow-hidden">
-        <div className="shrink-0 rounded-3xl bg-primary text-primary-foreground px-5 py-5 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-primary-foreground/15 overflow-hidden shrink-0 flex items-center justify-center">
-              {(settings?.logo_url || company?.logo_url || profile?.avatar_url) ? (
-                <img src={settings?.logo_url || company?.logo_url || profile?.avatar_url || ''} alt={companyName} className="h-full w-full object-cover" />
-              ) : (
-                <span className="text-base font-bold">{companyName.charAt(0).toUpperCase()}</span>
-              )}
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm opacity-80 leading-none">Bienvenue</p>
-              <h2 className="text-xl font-bold leading-tight truncate mt-1">{companyName}</h2>
-            </div>
-
+      <div className="space-y-6 pb-6">
+        <div className="flex items-center gap-3 pt-1">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card">
+            {(settings?.logo_url || company?.logo_url || profile?.avatar_url) ? (
+              <img src={settings?.logo_url || company?.logo_url || profile?.avatar_url || ''} alt={companyName} className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-sm font-semibold text-foreground">{companyName.charAt(0).toUpperCase()}</span>
+            )}
           </div>
-
-          <div className="grid grid-cols-2 gap-2.5 mt-4">
-            <div className="rounded-2xl bg-primary-foreground/10 px-3.5 py-3">
-              <p className="text-[11px] opacity-70 leading-none">C.A (Mois)</p>
-              <p className="text-base font-bold mt-1.5 truncate">{formatCurrency(monthlyCA)}</p>
-            </div>
-            <div className="rounded-2xl bg-primary-foreground/10 px-3.5 py-3">
-              <p className="text-[11px] opacity-70 leading-none">Ventes (Mois)</p>
-              <p className="text-base font-bold mt-1.5 truncate">{monthlySales.length}</p>
-            </div>
+          <div className="min-w-0">
+            <p className="text-xs text-muted-foreground">Bienvenue</p>
+            <h2 className="mt-0.5 truncate text-lg font-semibold text-foreground">{companyName}</h2>
           </div>
         </div>
-        <div className="flex-1 min-h-0 mt-1">
+
+        <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] divide-x divide-border border-y border-border py-5">
+          <div className="min-w-0 pr-3">
+            <p className="text-xs text-muted-foreground">Chiffre d’affaires · Mois</p>
+            <p className="mt-2 break-words text-xl font-semibold leading-tight text-foreground tabular-nums">{formatCurrency(monthlyCA)}</p>
+          </div>
+          <div className="min-w-0 pl-4">
+            <p className="text-xs text-muted-foreground">Ventes · Mois</p>
+            <p className="mt-2 text-xl font-semibold leading-tight text-foreground tabular-nums">{monthlySales.length}</p>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-foreground">Votre espace</h3>
           <MobileHomeGrid />
         </div>
       </div>

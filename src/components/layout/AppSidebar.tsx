@@ -7,7 +7,7 @@ import { useCompanySettings } from '@/hooks/useCompanySettings';
 import { useCompanyModules } from '@/hooks/useCompanyModules';
 import { useSubscription } from '@/hooks/useSubscription';
 import { usePendingOrdersCount } from '@/hooks/usePendingOrdersCount';
-import { IconTile, type Tone } from '@/components/ui/IconTile';
+import { type Tone } from '@/components/ui/IconTile';
 import { Button } from '@/components/ui/button';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -163,11 +163,11 @@ export function AppSidebar() {
             <NavLink
               to={item.href}
               aria-label={item.name}
-              className={cn('relative mx-auto flex h-[46px] w-[46px] items-center justify-center rounded-xl transition-colors duration-150', FOCUS_RING)}
+              className={cn('relative mx-auto flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-200', active ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground', FOCUS_RING)}
             >
-              <IconTile icon={item.icon} tone={item.tone} size={46} active={active} />
+              <item.icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
               {showBadge && (
-                <span className="absolute right-0.5 top-0.5 h-[9px] w-[9px] rounded-full border-2 border-background animate-ping2" style={{ background: '#E5484D' }} />
+                <span className="absolute right-0.5 top-0.5 h-[9px] w-[9px] rounded-full border-2 border-background bg-destructive"  />
               )}
             </NavLink>
           </TooltipTrigger>
@@ -182,60 +182,61 @@ export function AppSidebar() {
         to={item.href}
         aria-label={item.name}
         className={cn(
-          'flex h-9 items-center gap-2.5 rounded-[9px] px-2 text-[13px] transition-colors duration-150',
+          'relative flex h-10 items-center gap-3 rounded-lg px-3 text-[13px] transition-colors duration-200',
           active
-            ? 'bg-card font-semibold text-foreground shadow-sm ring-1 ring-border'
+            ? 'bg-foreground font-medium text-background'
             : 'text-muted-foreground hover:bg-muted hover:text-foreground',
           FOCUS_RING,
         )}
       >
-        <IconTile icon={item.icon} tone={item.tone} size={26} active={active} />
+        <item.icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.7} />
         <span className="min-w-0 flex-1 truncate">{item.name}</span>
         {showBadge && (
-          <span className="h-[9px] w-[9px] shrink-0 rounded-full animate-ping2" style={{ background: '#E5484D' }} aria-label={`${pendingOrders} commandes en attente`} />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-destructive"  aria-label={`${pendingOrders} commandes en attente`} />
         )}
       </NavLink>
     );
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border">
-      <SidebarHeader>
-        <div className={cn('flex items-center gap-2.5 px-3 pt-4', isCollapsed && 'justify-center px-0')}>
+    <Sidebar collapsible="icon" className="border-r border-border/70 [&_[data-sidebar=sidebar]]:bg-card">
+      <SidebarHeader className="gap-4 px-3 pb-5 pt-5">
+        <div className={cn('flex items-center gap-2.5 px-2', isCollapsed && 'justify-center px-0')}>
           <img src={stocknixLogo} alt="Stocknix" className={cn('rounded-lg object-cover flex-shrink-0', isCollapsed ? 'h-[34px] w-[34px]' : 'h-[30px] w-[30px]')} />
           {!isCollapsed && (
-            <span className="text-base font-semibold text-foreground tracking-tight" style={{ fontFamily: "'Futura', 'Trebuchet MS', Arial, sans-serif" }}>
+            <span className="text-lg font-semibold text-foreground" style={{ fontFamily: "'Futura', 'Trebuchet MS', Arial, sans-serif" }}>
               Stocknix
             </span>
           )}
         </div>
         {!isCollapsed && (
-          <div className="px-3 pb-1 pt-2">
-            <button
+          <div className="px-1">
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => navigate('/app/settings')}
               aria-label="Choisir une entreprise"
-              className={cn('flex h-11 w-full items-center gap-2.5 rounded-xl border border-border bg-card px-2.5 text-left transition-colors duration-150 hover:bg-muted', FOCUS_RING)}
+              className={cn('flex h-12 w-full items-center gap-2.5 rounded-lg border border-border/70 bg-background px-2.5 text-left shadow-none transition-colors duration-200 hover:bg-muted', FOCUS_RING)}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-gradient text-[11px] font-bold text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted text-[11px] font-semibold text-foreground">
                 {companyInitials}
               </span>
               <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{companyLabel}</span>
               <ChevronsUpDown className="h-4 w-4 shrink-0 text-muted-foreground" />
-            </button>
+            </Button>
           </div>
         )}
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="gap-3 pb-4">
         {ALL_GROUPS.map(group => {
           if (!shouldShowGroup(group)) return null;
           const items = filterItems(group);
           if (items.length === 0) return null;
           return (
-            <div key={group.label} className={cn('py-1', isCollapsed ? 'px-2' : 'px-3')}>
+            <div key={group.label} className={cn('py-0.5', isCollapsed ? 'px-2' : 'px-3')}>
               {!isCollapsed && (
-                <p className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
+                <p className="px-3 pb-2 pt-1 text-[10px] font-medium uppercase text-muted-foreground/80">
                   {group.label}
                 </p>
               )}
@@ -251,37 +252,37 @@ export function AppSidebar() {
         })}
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter className="gap-1 border-t border-border/70 p-3">
         {!isEmployee && !subLoading && !isCollapsed && (
           subStatus.isTrial ? (
-            <div className="mx-2 mb-2 rounded-xl bg-brand-gradient p-3 text-white">
+            <div className="mb-3 rounded-lg border border-border bg-background p-3 text-foreground">
               <p className="text-[13px] font-semibold">Essai gratuit</p>
-              <p className="mt-0.5 text-xs text-white/80">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {subStatus.trialDaysLeft} jour{subStatus.trialDaysLeft > 1 ? 's' : ''} restant{subStatus.trialDaysLeft > 1 ? 's' : ''}
               </p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/25">
-                <div className="bar-grow animate-grow h-full rounded-full bg-white" style={{ width: `${trialPercent}%` }} />
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="bar-grow animate-grow h-full rounded-full bg-primary" style={{ width: `${trialPercent}%` }} />
               </div>
               <NavLink
                 to="/app/subscription"
-                className={cn('mt-2 inline-block text-xs font-semibold text-white underline underline-offset-2', FOCUS_RING)}
+                className={cn('mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2', FOCUS_RING)}
               >
                 Choisir une offre
               </NavLink>
             </div>
           ) : planLabel ? (
-            <div className="mx-2 mb-2 rounded-xl border border-border bg-card p-3">
+            <div className="mb-2 flex items-center justify-between rounded-lg border border-border/70 bg-background px-3 py-2.5">
               <p className="text-xs text-muted-foreground">Votre offre</p>
               <p className="text-sm font-semibold text-foreground">{planLabel}</p>
             </div>
           ) : null
         )}
         {!isCollapsed && user && (
-          <div className="px-3 py-2">
+          <div className="px-1 py-2">
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={profile?.avatar_url || ''} />
-                <AvatarFallback className="text-xs bg-primary/10 text-primary">{initials}</AvatarFallback>
+                <AvatarFallback className="text-xs bg-muted text-foreground">{initials}</AvatarFallback>
               </Avatar>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground truncate">{displayName}</p>
@@ -293,8 +294,8 @@ export function AppSidebar() {
         )}
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost" aria-label="Déconnexion" className={cn('w-full justify-start text-muted-foreground hover:text-destructive', FOCUS_RING)}>
-              <LogOut className="h-4 w-4 mr-2" />
+            <Button variant="ghost" aria-label="Déconnexion" className={cn('h-9 w-full justify-start rounded-lg px-2 text-xs text-muted-foreground hover:text-destructive', isCollapsed && 'justify-center px-0', FOCUS_RING)}>
+              <LogOut className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
               {!isCollapsed && <span>Déconnexion</span>}
             </Button>
           </AlertDialogTrigger>

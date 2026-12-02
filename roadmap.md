@@ -25,3 +25,5 @@
 - [ ] Côté utilisateur : se connecter au bot @StocknixBot depuis Paramètres → Notifications Telegram (test réel)
 
 - [x] Charger les 55 pages à la demande avec indicateur ; AuthHero fourni installé sans changement du panneau droit ni de Supabase ; connexion et FAQ vérifiées à 390 et 1440 px sans erreur ni débordement horizontal.
+
+- [x] Refaire la barre latérale PC et le tableau de bord mobile dans un style minimaliste ; accès et données inchangés ; contrôles isolés à 320, 390, 790 et 1440 px sans débordement ni erreur. Vérification en session réelle indisponible (connexion au Supabase externe non accessible).

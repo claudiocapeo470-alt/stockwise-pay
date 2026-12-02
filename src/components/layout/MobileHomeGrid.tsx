@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCompanyModules, type ModuleKey } from '@/hooks/useCompanyModules';
@@ -19,7 +20,6 @@ interface Tile {
   id: string;
   label: string;
   icon: any;
-  color: string;
   href: string;
   permission: string | null;
   module?: ModuleKey;
@@ -27,16 +27,16 @@ interface Tile {
 }
 
 const ALL_TILES: Tile[] = [
-  { id: 'dashboard', label: 'Tableau de bord', icon: BarChart3, color: '#1565C0', href: '/app', permission: null },
-  { id: 'stocks', label: 'Articles', icon: Package, color: '#2E7D32', href: '/app/stocks', permission: 'stock', module: 'stock' },
-  { id: 'clients', label: 'Clients', icon: Users, color: '#6A1B9A', href: '/app/clients', permission: 'customers' },
-  { id: 'ventes', label: 'Ventes', icon: ShoppingCart, color: '#E65100', href: '/app/ventes', permission: 'sales', module: 'pos' },
-  { id: 'caisse', label: 'Caisse POS', icon: Scan, color: '#00838F', href: '/app/caisse', permission: 'pos', module: 'pos' },
-  { id: 'factures', label: 'Factures', icon: FileText, color: '#AD1457', href: '/app/factures', permission: 'sales', module: 'stock' },
-  { id: 'devis', label: 'Devis', icon: FileCheck, color: '#F57F17', href: '/app/devis', permission: 'sales', module: 'stock' },
-  { id: 'paiements', label: 'Paiements', icon: CreditCard, color: '#4527A0', href: '/app/paiements', permission: 'sales', module: 'pos' },
+  { id: 'dashboard', label: 'Tableau de bord', icon: BarChart3, href: '/app', permission: null },
+  { id: 'stocks', label: 'Articles', icon: Package, href: '/app/stocks', permission: 'stock', module: 'stock' },
+  { id: 'clients', label: 'Clients', icon: Users, href: '/app/clients', permission: 'customers' },
+  { id: 'ventes', label: 'Ventes', icon: ShoppingCart, href: '/app/ventes', permission: 'sales', module: 'pos' },
+  { id: 'caisse', label: 'Caisse POS', icon: Scan, href: '/app/caisse', permission: 'pos', module: 'pos' },
+  { id: 'factures', label: 'Factures', icon: FileText, href: '/app/factures', permission: 'sales', module: 'stock' },
+  { id: 'devis', label: 'Devis', icon: FileCheck, href: '/app/devis', permission: 'sales', module: 'stock' },
+  { id: 'paiements', label: 'Paiements', icon: CreditCard, href: '/app/paiements', permission: 'sales', module: 'pos' },
   {
-    id: 'boutique', label: 'Boutique', icon: Store, color: '#00695C', href: '/app/boutique/config', permission: 'boutique', module: 'boutique',
+    id: 'boutique', label: 'Boutique', icon: Store, href: '/app/boutique/config', permission: 'boutique', module: 'boutique',
     subItems: [
       { label: 'Ma Boutique', href: '/app/boutique/config', icon: Store },
       { label: 'Produits en ligne', href: '/app/boutique/produits', icon: ShoppingBag },
@@ -44,11 +44,11 @@ const ALL_TILES: Tile[] = [
       { label: 'Avis clients', href: '/app/boutique/avis', icon: Star },
     ],
   },
-  { id: 'commandes', label: 'Commandes', icon: ClipboardList, color: '#BF360C', href: '/app/boutique/commandes', permission: 'boutique_orders', module: 'boutique' },
-  { id: 'livraisons', label: 'Livraisons', icon: Truck, color: '#37474F', href: '/app/livraisons', permission: 'deliveries', module: 'stock' },
-  { id: 'performance', label: 'Performance', icon: TrendingUp, color: '#1B5E20', href: '/app/performance', permission: 'reports' },
-  { id: 'team', label: 'Mon équipe', icon: Users, color: '#0D47A1', href: '/app/team', permission: 'settings' },
-  { id: 'settings', label: 'Paramètres', icon: Settings, color: '#455A64', href: '/app/settings', permission: null },
+  { id: 'commandes', label: 'Commandes', icon: ClipboardList, href: '/app/boutique/commandes', permission: 'boutique_orders', module: 'boutique' },
+  { id: 'livraisons', label: 'Livraisons', icon: Truck, href: '/app/livraisons', permission: 'deliveries', module: 'stock' },
+  { id: 'performance', label: 'Performance', icon: TrendingUp, href: '/app/performance', permission: 'reports' },
+  { id: 'team', label: 'Mon équipe', icon: Users, href: '/app/team', permission: 'settings' },
+  { id: 'settings', label: 'Paramètres', icon: Settings, href: '/app/settings', permission: null },
 ];
 
 export function MobileHomeGrid() {
@@ -80,49 +80,46 @@ export function MobileHomeGrid() {
   return (
     <>
       <div
-        className="grid grid-cols-4 gap-2 px-1 w-full h-full min-h-0 overflow-hidden"
-        style={{ gridTemplateRows: `repeat(${Math.max(1, Math.ceil(((isReady ? visibleTiles.length : 12) + (isReady ? 1 : 0)) / 4))}, minmax(0, 1fr))` }}
+        className="grid w-full grid-cols-3 auto-rows-[96px] gap-2.5"
       >
         {!isReady
           ? Array.from({ length: 12 }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-muted/40 animate-pulse"
+                className="rounded-lg bg-muted/60 animate-pulse"
               />
             ))
           : visibleTiles.map((tile) => (
-              <button
+              <Button variant="ghost"
                 key={tile.id}
                 onClick={() => handleTileClick(tile)}
-                className="flex flex-col items-center justify-center gap-1.5 p-1 active:scale-95 transition-transform min-w-0 min-h-0"
+                className="flex h-full min-w-0 flex-col items-center justify-center gap-2.5 rounded-lg border border-border/70 bg-card p-2 text-foreground shadow-none transition-colors hover:border-primary/30 hover:bg-primary/5 active:bg-muted"
               >
                 <span
-                  className="rounded-[14px] ring-1 ring-border/60 shadow-sm flex items-center justify-center shrink-0 h-12 w-12"
-                  style={{ backgroundColor: `${tile.color}1F` }}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted/70 text-muted-foreground"
                 >
                   <tile.icon
-                    className="h-[22px] w-[22px]"
-                    style={{ color: tile.color }}
+                    className="h-5 w-5"
                     strokeWidth={1.9}
                   />
                 </span>
-                <span className="text-foreground text-[11px] font-medium text-center leading-tight line-clamp-2 break-words">
+                <span className="whitespace-normal text-foreground text-[12px] font-medium text-center leading-tight line-clamp-2 break-words">
                   {tile.label}
                 </span>
-              </button>
+              </Button>
             ))}
         {isReady && (
-          <button
+          <Button variant="ghost"
             onClick={() => setLogoutOpen(true)}
-            className="flex flex-col items-center justify-center gap-1.5 p-1 active:scale-95 transition-transform min-w-0 min-h-0"
+            className="flex h-full min-w-0 flex-col items-center justify-center gap-2.5 rounded-lg border border-border/70 bg-card p-2 text-foreground shadow-none transition-colors hover:border-primary/30 hover:bg-primary/5 active:bg-muted"
           >
-            <span className="rounded-[14px] ring-1 ring-border/60 shadow-sm flex items-center justify-center shrink-0 h-12 w-12 bg-destructive/10">
-              <LogOut className="h-[22px] w-[22px] text-destructive" strokeWidth={1.9} />
+            <span className="rounded-lg flex items-center justify-center shrink-0 h-9 w-9 bg-destructive/5">
+              <LogOut className="h-5 w-5 text-destructive" strokeWidth={1.9} />
             </span>
-            <span className="text-foreground text-[11px] font-medium text-center leading-tight">
+            <span className="text-muted-foreground text-[12px] font-medium text-center leading-tight">
               Déconnexion
             </span>
-          </button>
+          </Button>
         )}
       </div>
 
@@ -154,14 +151,14 @@ export function MobileHomeGrid() {
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3 pt-2">
             {boutiqueTile?.subItems?.map((item) => (
-              <button
+              <Button variant="ghost"
                 key={item.href}
                 onClick={() => { navigate(item.href); setBoutiqueOpen(false); }}
-                className="flex flex-col items-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 active:scale-95 transition-all"
+                className="flex h-auto min-h-24 flex-col items-center gap-2 rounded-lg border border-border bg-card p-4 hover:bg-muted"
               >
                 <item.icon className="h-6 w-6 text-primary" />
-                <span className="text-xs font-medium text-center text-foreground">{item.label}</span>
-              </button>
+                <span className="whitespace-normal text-xs font-medium text-center text-foreground">{item.label}</span>
+              </Button>
             ))}
           </div>
         </DialogContent>

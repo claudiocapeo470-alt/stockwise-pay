@@ -119,6 +119,15 @@ input, select, textarea {
 
 @layer base {
   :root {
+    /* Navigation: charcoal surface and mint wayfinding, independent of page themes. */
+    --navigation: 180 6% 10%;
+    --navigation-foreground: 150 10% 96%;
+    --navigation-muted: 165 5% 65%;
+    --navigation-surface: 180 5% 16%;
+    --navigation-border: 180 4% 23%;
+    --navigation-highlight: 155 72% 75%;
+    --navigation-highlight-foreground: 170 25% 12%;
+    --shadow-navigation: 0 12px 32px -8px hsl(var(--navigation) / 0.4);
     /* StockWise Pay — Refonte UI */
     --background: 220 20% 97%;
     --foreground: 240 12% 5%;
@@ -574,3 +583,8 @@ table td .truncate, table th .truncate { display: block; max-width: 100%; }
   .cta-shine { background: linear-gradient(110deg, #1B2FB5 20%, #4C6BFF 45%, #1B2FB5 70%); background-size: 200% 100%; }
 }
 
+
+/* Navigation-only scrollbar: keeps all groups reachable in short windows. */
+.navigation-scrollbar { scrollbar-color: hsl(var(--navigation-border)) transparent; }
+.navigation-scrollbar::-webkit-scrollbar-thumb { background: hsl(var(--navigation-border)); }
+.stocknix-navigation a:focus-visible { outline-color: hsl(var(--navigation-highlight)); }

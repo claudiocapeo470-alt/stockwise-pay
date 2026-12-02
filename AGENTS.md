@@ -5,3 +5,5 @@
 - Resolve missing order-item photos from the tenant-scoped product query because legacy and server-normalized order items may omit image URLs.
 - Lazy-load page modules in App.tsx and keep route Suspense boundaries in AnimatedRoutes so layouts, guards and providers stay eager while pages load on demand.
 - Keep the desktop authentication illustration in AuthHero so presentation changes remain separate from the authentication flow.
+
+- Scope navigation colors to `navigation` tokens in AppSidebar and BottomNav so navigation redesigns do not alter page themes or admin navigation.

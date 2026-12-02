@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { Drawer as Vaul } from "vaul";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Home, BarChart3, Package, Scan, ShoppingCart, Menu, Store, ShoppingBag, ClipboardList, Star, User, Settings, LogOut, TrendingUp, X, Users, Truck, FileText, FileCheck, CreditCard } from "lucide-react";
+import { Home, BarChart3, Package, Scan, ShoppingCart, Grid2X2, Store, ShoppingBag, ClipboardList, Star, User, Settings, LogOut, TrendingUp, X, Users, Truck, FileText, FileCheck, CreditCard } from "lucide-react";
 import { DrawerHeader, DrawerTitle, DrawerClose } from "@/components/ui/drawer";
 
 import { useAuth } from "@/contexts/AuthContext";
 import { useCompanyModules, type ModuleKey } from "@/hooks/useCompanyModules";
 import { getPerms, isFullAccess, isDriverOnly, canPos, canStock, canOrders } from "@/lib/rolePermissions";
+import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/components/layout/LogoutButton";
 
 interface NavItem {
@@ -184,19 +185,19 @@ export function BottomNav() {
 
   return (
     <>
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/70 bg-card/95 lg:hidden pb-safe backdrop-blur-xl">
-        <div className="flex items-start justify-around h-[84px] px-2 pt-2">
+      <nav aria-label="Navigation principale" className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-3 right-3 z-50 rounded-2xl border border-navigation-border bg-navigation text-navigation-foreground shadow-navigation lg:hidden">
+        <div className="flex h-[72px] items-center justify-around gap-1 px-2">
           {navigation.map((item) => {
             const active = isActive(item.href);
             return (
               <NavLink
                 key={item.name}
                 to={item.href}
-                className={`flex flex-col items-center flex-1 gap-1 min-w-0 min-h-[44px] transition-colors duration-200 ${
-                  active ? "text-primary" : "text-muted-foreground"
+                className={`flex h-14 flex-col items-center justify-center flex-1 gap-1 min-w-0 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navigation-highlight ${
+                  active ? "text-navigation-highlight" : "text-navigation-muted hover:text-navigation-foreground"
                 }`}
               >
-                <span className={`flex h-7 w-10 items-center justify-center rounded-full transition-all duration-200 ${active ? "bg-primary/10" : ""}`}>
+                <span className={`flex h-8 w-10 items-center justify-center rounded-lg transition-colors duration-200 ${active ? "bg-navigation-highlight text-navigation-highlight-foreground" : ""}`}>
                   <item.icon className={`h-5 w-5 flex-shrink-0 ${active ? "stroke-[2.4]" : "stroke-[1.8]"}`} />
                 </span>
                 <span className={`text-[11px] leading-none truncate max-w-[64px] ${active ? "font-semibold" : "font-medium"}`}>
@@ -206,15 +207,17 @@ export function BottomNav() {
             );
           })}
           {showMenuButton && (
-            <button
+            <Button
+              variant="ghost"
+              aria-label="Ouvrir le menu"
               onClick={() => setDrawerOpen(true)}
-              className="flex flex-col items-center flex-1 gap-1 min-w-0 min-h-[44px] text-muted-foreground"
+              className="h-14 flex-1 min-w-0 flex-col gap-1 rounded-lg px-0 text-navigation-muted hover:bg-navigation-surface hover:text-navigation-foreground"
             >
-              <span className="flex h-7 w-10 items-center justify-center rounded-full">
-                <Menu className="h-5 w-5 flex-shrink-0 stroke-[1.8]" />
+              <span className="flex h-8 w-10 items-center justify-center rounded-lg bg-navigation-surface">
+                <Grid2X2 className="h-5 w-5 flex-shrink-0 stroke-[1.8]" />
               </span>
               <span className="text-[11px] leading-none font-medium">Menu</span>
-            </button>
+            </Button>
           )}
         </div>
       </nav>
@@ -223,44 +226,44 @@ export function BottomNav() {
 
       <Vaul.Root direction="left" open={drawerOpen} onOpenChange={setDrawerOpen}>
         <Vaul.Portal>
-        <Vaul.Overlay className="fixed inset-0 z-[60] bg-black/60" />
-        <Vaul.Content className="fixed inset-y-0 left-0 z-[60] flex w-[86vw] max-w-[360px] flex-col bg-background border-r border-border rounded-r-3xl outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]" aria-describedby={undefined}>
+        <Vaul.Overlay className="fixed inset-0 z-[60] bg-navigation/60" />
+        <Vaul.Content className="fixed inset-y-0 left-0 z-[60] flex w-[86vw] max-w-[360px] flex-col bg-navigation text-navigation-foreground border-r border-navigation-border rounded-r-2xl outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]" aria-describedby={undefined}>
           <DrawerHeader className="flex flex-row items-center justify-between px-5 pt-5 pb-2 text-left">
-            <DrawerTitle className="text-2xl font-bold tracking-tight">Menu</DrawerTitle>
+            <DrawerTitle className="text-xl font-semibold">Menu</DrawerTitle>
             <DrawerClose asChild>
-              <button className="h-9 w-9 rounded-full bg-muted/60 flex items-center justify-center text-muted-foreground"><X className="h-4 w-4" /></button>
+              <Button variant="ghost" size="icon" aria-label="Fermer le menu" className="h-11 w-11 rounded-lg bg-navigation-surface text-navigation-muted hover:bg-navigation-border hover:text-navigation-foreground"><X className="h-4 w-4" /></Button>
             </DrawerClose>
           </DrawerHeader>
-          <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-8 space-y-6">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-8 space-y-5 navigation-scrollbar">
             {allDrawerNavigation.map((section) => {
               const items = filterItems(section.items);
               if (items.length === 0) return null;
               return (
                 <div key={section.section}>
-                  <p className="text-[11px] font-semibold text-muted-foreground/70 uppercase tracking-[0.12em] mb-1">
+                  <p className="text-[10px] font-medium text-navigation-muted mb-2 border-b border-navigation-border pb-2">
                     {section.section}
                   </p>
-                  <div>
+                  <div className="space-y-1">
                     {items.map((item) => (
-                      <button
+                      <Button variant="ghost"
                         key={item.href}
                         onClick={() => handleNavClick(item.href)}
-                        className={`w-full flex items-center gap-3.5 py-3 min-h-[48px] text-[15px] text-left transition-colors ${
+                        className={`w-full flex justify-start items-center gap-3 py-3 px-3 h-12 rounded-lg text-[14px] text-left transition-colors ${
                           isActive(item.href)
-                            ? "text-accent font-semibold"
-                            : "text-foreground/90 active:text-accent"
+                            ? "bg-navigation-highlight text-navigation-highlight-foreground font-semibold hover:bg-navigation-highlight/90 hover:text-navigation-highlight-foreground"
+                            : "text-navigation-muted hover:bg-navigation-surface hover:text-navigation-foreground"
                         }`}
                       >
                         <item.icon className={`h-[22px] w-[22px] flex-shrink-0 ${isActive(item.href) ? "stroke-[2.4]" : "stroke-[1.75]"}`} />
                         {item.name}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
               );
             })}
 
-            <LogoutButton onConfirmed={() => setDrawerOpen(false)} />
+            <div className="border-t border-navigation-border pt-4 [&_button]:text-navigation-muted [&_button]:hover:bg-navigation-surface"><LogoutButton onConfirmed={() => setDrawerOpen(false)} /></div>
           </div>
         </Vaul.Content>
         </Vaul.Portal>

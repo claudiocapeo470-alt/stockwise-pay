@@ -33,6 +33,15 @@ export default {
 				'4xl': ['32px', { lineHeight: '1.2' }],
 			},
 			colors: {
+                navigation: {
+                    DEFAULT: 'hsl(var(--navigation))',
+                    foreground: 'hsl(var(--navigation-foreground))',
+                    muted: 'hsl(var(--navigation-muted))',
+                    surface: 'hsl(var(--navigation-surface))',
+                    border: 'hsl(var(--navigation-border))',
+                    highlight: 'hsl(var(--navigation-highlight))',
+                    'highlight-foreground': 'hsl(var(--navigation-highlight-foreground))',
+                },
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -108,6 +117,7 @@ export default {
 				'out-expo': 'var(--ease-out-expo)',
 			},
 			boxShadow: {
+				'navigation': 'var(--shadow-navigation)',
 				'xs': 'var(--shadow-xs)',
 				'brand': 'var(--shadow-brand)',
 				'brand-hover': 'var(--shadow-brand-hover)',

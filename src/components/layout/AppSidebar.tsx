@@ -1,4 +1,4 @@
-import { Home, Package, Scan, ShoppingCart, LogOut, Settings as SettingsIcon, Store, ShoppingBag, ClipboardList, Star, Users, Truck, FileText, FileCheck, CreditCard, TrendingUp, Crown, ChevronsUpDown } from 'lucide-react';
+import { Home, Package, Scan, ShoppingCart, LogOut, Settings as SettingsIcon, Store, ShoppingBag, ClipboardList, Star, Users, Truck, FileText, FileCheck, CreditCard, TrendingUp, Crown, ChevronsUpDown, ArrowUpRight } from 'lucide-react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarFooter, useSidebar } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -78,7 +78,7 @@ const ALL_GROUPS: NavGroup[] = [
   },
 ];
 
-const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navigation-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-navigation';
 
 export function AppSidebar() {
   const { state } = useSidebar();
@@ -163,11 +163,11 @@ export function AppSidebar() {
             <NavLink
               to={item.href}
               aria-label={item.name}
-              className={cn('relative mx-auto flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-200', active ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground', FOCUS_RING)}
+              className={cn('relative mx-auto flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-200', active ? 'bg-navigation-highlight text-navigation-highlight-foreground' : 'text-navigation-muted hover:bg-navigation-surface hover:text-navigation-foreground', FOCUS_RING)}
             >
               <item.icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
               {showBadge && (
-                <span className="absolute right-0.5 top-0.5 h-[9px] w-[9px] rounded-full border-2 border-background bg-destructive"  />
+                <span className="absolute right-0.5 top-0.5 h-[9px] w-[9px] rounded-full border-2 border-navigation bg-destructive"  />
               )}
             </NavLink>
           </TooltipTrigger>
@@ -182,15 +182,18 @@ export function AppSidebar() {
         to={item.href}
         aria-label={item.name}
         className={cn(
-          'relative flex h-10 items-center gap-3 rounded-lg px-3 text-[13px] transition-colors duration-200',
+          'group relative flex h-11 items-center gap-2.5 rounded-lg border px-2.5 text-[13px] transition-colors duration-200',
           active
-            ? 'bg-foreground font-medium text-background'
-            : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+            ? 'border-navigation-highlight/25 bg-navigation-surface font-semibold text-navigation-foreground'
+            : 'border-transparent text-navigation-muted hover:bg-navigation-surface/70 hover:text-navigation-foreground',
           FOCUS_RING,
         )}
       >
-        <item.icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.7} />
+        <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors', active ? 'bg-navigation-highlight text-navigation-highlight-foreground' : 'text-navigation-muted group-hover:text-navigation-foreground')}>
+          <item.icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
+        </span>
         <span className="min-w-0 flex-1 truncate">{item.name}</span>
+        {active && <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-navigation-highlight" aria-hidden="true" />}
         {showBadge && (
           <span className="h-2 w-2 shrink-0 rounded-full bg-destructive"  aria-label={`${pendingOrders} commandes en attente`} />
         )}
@@ -199,12 +202,12 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border/70 [&_[data-sidebar=sidebar]]:bg-card">
-      <SidebarHeader className="gap-4 px-3 pb-5 pt-5">
+    <Sidebar collapsible="icon" className="stocknix-navigation border-r border-navigation-border [&_[data-sidebar=sidebar]]:bg-navigation [&_[data-sidebar=sidebar]]:text-navigation-foreground">
+      <SidebarHeader className="gap-6 px-3 pb-4 pt-6">
         <div className={cn('flex items-center gap-2.5 px-2', isCollapsed && 'justify-center px-0')}>
           <img src={stocknixLogo} alt="Stocknix" className={cn('rounded-lg object-cover flex-shrink-0', isCollapsed ? 'h-[34px] w-[34px]' : 'h-[30px] w-[30px]')} />
           {!isCollapsed && (
-            <span className="text-lg font-semibold text-foreground" style={{ fontFamily: "'Futura', 'Trebuchet MS', Arial, sans-serif" }}>
+            <span className="text-xl font-semibold text-navigation-foreground" style={{ fontFamily: "'Futura', 'Trebuchet MS', Arial, sans-serif" }}>
               Stocknix
             </span>
           )}
@@ -216,31 +219,29 @@ export function AppSidebar() {
               type="button"
               onClick={() => navigate('/app/settings')}
               aria-label="Choisir une entreprise"
-              className={cn('flex h-12 w-full items-center gap-2.5 rounded-lg border border-border/70 bg-background px-2.5 text-left shadow-none transition-colors duration-200 hover:bg-muted', FOCUS_RING)}
+              className={cn('flex h-14 w-full items-center gap-2.5 rounded-lg border border-navigation-border bg-navigation-surface px-2.5 text-left text-navigation-foreground shadow-none transition-colors duration-200 hover:bg-navigation-border', FOCUS_RING)}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted text-[11px] font-semibold text-foreground">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-navigation-highlight text-[11px] font-semibold text-navigation-highlight-foreground">
                 {companyInitials}
               </span>
-              <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{companyLabel}</span>
-              <ChevronsUpDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1 text-left"><span className="block text-[10px] font-medium text-navigation-muted">Votre espace</span><span className="block truncate text-[13px] font-semibold">{companyLabel}</span></span>
+              <ChevronsUpDown className="h-4 w-4 shrink-0 text-navigation-muted" />
             </Button>
           </div>
         )}
       </SidebarHeader>
 
-      <SidebarContent className="gap-3 pb-4">
-        {ALL_GROUPS.map(group => {
+      <SidebarContent className="gap-5 pb-5 navigation-scrollbar">
+        {ALL_GROUPS.map((group, groupIndex) => {
           if (!shouldShowGroup(group)) return null;
           const items = filterItems(group);
           if (items.length === 0) return null;
           return (
             <div key={group.label} className={cn('py-0.5', isCollapsed ? 'px-2' : 'px-3')}>
               {!isCollapsed && (
-                <p className="px-3 pb-2 pt-1 text-[10px] font-medium uppercase text-muted-foreground/80">
-                  {group.label}
-                </p>
+                <div className="mb-2 flex items-center gap-2 px-2.5 pt-1 text-[10px] font-medium text-navigation-muted"><span className="font-mono text-navigation-highlight/70" aria-hidden="true">{String(groupIndex + 1).padStart(2, '0')}</span><span>{group.label}</span><span className="h-px flex-1 bg-navigation-border" aria-hidden="true" /></div>
               )}
-              <SidebarMenu className="gap-0.5">
+              <SidebarMenu className="gap-1">
                 {items.map(item => (
                   <SidebarMenuItem key={item.href}>
                     {renderItem(item)}
@@ -252,28 +253,28 @@ export function AppSidebar() {
         })}
       </SidebarContent>
 
-      <SidebarFooter className="gap-1 border-t border-border/70 p-3">
+      <SidebarFooter className="gap-1 border-t border-navigation-border bg-navigation p-3">
         {!isEmployee && !subLoading && !isCollapsed && (
           subStatus.isTrial ? (
-            <div className="mb-3 rounded-lg border border-border bg-background p-3 text-foreground">
+            <div className="mb-3 rounded-lg border border-navigation-border bg-navigation-surface p-3 text-navigation-foreground">
               <p className="text-[13px] font-semibold">Essai gratuit</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <p className="mt-0.5 text-xs text-navigation-muted">
                 {subStatus.trialDaysLeft} jour{subStatus.trialDaysLeft > 1 ? 's' : ''} restant{subStatus.trialDaysLeft > 1 ? 's' : ''}
               </p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className="bar-grow animate-grow h-full rounded-full bg-primary" style={{ width: `${trialPercent}%` }} />
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-navigation-surface">
+                <div className="bar-grow animate-grow h-full rounded-full bg-navigation-highlight" style={{ width: `${trialPercent}%` }} />
               </div>
               <NavLink
                 to="/app/subscription"
-                className={cn('mt-2 inline-block text-xs font-semibold text-primary underline underline-offset-2', FOCUS_RING)}
+                className={cn('mt-2 inline-block text-xs font-semibold text-navigation-highlight underline underline-offset-2', FOCUS_RING)}
               >
                 Choisir une offre
               </NavLink>
             </div>
           ) : planLabel ? (
-            <div className="mb-2 flex items-center justify-between rounded-lg border border-border/70 bg-background px-3 py-2.5">
-              <p className="text-xs text-muted-foreground">Votre offre</p>
-              <p className="text-sm font-semibold text-foreground">{planLabel}</p>
+            <div className="mb-2 flex items-center justify-between rounded-lg border border-navigation-border bg-navigation-surface px-3 py-2.5">
+              <p className="text-xs text-navigation-muted">Votre offre</p>
+              <p className="text-sm font-semibold text-navigation-foreground">{planLabel}</p>
             </div>
           ) : null
         )}
@@ -282,19 +283,19 @@ export function AppSidebar() {
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={profile?.avatar_url || ''} />
-                <AvatarFallback className="text-xs bg-muted text-foreground">{initials}</AvatarFallback>
+                <AvatarFallback className="text-xs bg-navigation-highlight text-navigation-highlight-foreground">{initials}</AvatarFallback>
               </Avatar>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">{displayName}</p>
-                <p className="text-xs text-muted-foreground truncate">{isEmployee ? (memberInfo?.member_role_name || '') : user.email}</p>
-                {isAdmin && !isEmployee && <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full">Admin</span>}
+                <p className="text-sm font-medium text-navigation-foreground truncate">{displayName}</p>
+                <p className="text-xs text-navigation-muted truncate">{isEmployee ? (memberInfo?.member_role_name || '') : user.email}</p>
+                {isAdmin && !isEmployee && <span className="text-[10px] bg-navigation-highlight/10 text-navigation-highlight px-1.5 py-0.5 rounded-full">Admin</span>}
               </div>
             </div>
           </div>
         )}
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost" aria-label="Déconnexion" className={cn('h-9 w-full justify-start rounded-lg px-2 text-xs text-muted-foreground hover:text-destructive', isCollapsed && 'justify-center px-0', FOCUS_RING)}>
+            <Button variant="ghost" aria-label="Déconnexion" className={cn('h-9 w-full justify-start rounded-lg px-2 text-xs text-navigation-muted hover:bg-navigation-surface hover:text-navigation-foreground', isCollapsed && 'justify-center px-0', FOCUS_RING)}>
               <LogOut className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
               {!isCollapsed && <span>Déconnexion</span>}
             </Button>

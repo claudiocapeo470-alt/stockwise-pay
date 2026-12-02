@@ -1,4 +1,5 @@
-import React from "react";
+import React, { Suspense } from "react";
+import { Loader2 } from "lucide-react";
 import { useLocation, Routes } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -24,7 +25,13 @@ export function AnimatedRoutes({ children, topLevel = false }: { children: React
           transition={{ duration: 0.16, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="h-full w-full min-w-0 [grid-area:1/1]"
         >
-          <Routes location={location}>{children}</Routes>
+          <Suspense fallback={
+            <div className="flex h-full min-h-[40vh] items-center justify-center">
+              <Loader2 className="h-6 w-6 animate-spin text-primary/70" />
+            </div>
+          }>
+            <Routes location={location}>{children}</Routes>
+          </Suspense>
         </motion.div>
       </AnimatePresence>
     </div>

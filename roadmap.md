@@ -23,3 +23,5 @@
   - [x] Mémoire mise à jour (Telegram autorisé)
 - [ ] Côté utilisateur : mettre stocknix.com chez Cloudflare + déployer cloudflare/og-worker.js (voir cloudflare/README.md), puis tester l'aperçu dans le débogueur Facebook
 - [ ] Côté utilisateur : se connecter au bot @StocknixBot depuis Paramètres → Notifications Telegram (test réel)
+
+- [x] Charger les 55 pages à la demande avec indicateur ; AuthHero fourni installé sans changement du panneau droit ni de Supabase ; connexion et FAQ vérifiées à 390 et 1440 px sans erreur ni débordement horizontal.

@@ -12,7 +12,7 @@ import { z } from "zod";
 import { PinKeypad } from "@/components/auth/PinKeypad";
 import { BrandLogo, stocknixLogoWhite } from '@/components/ui/brand-logo';
 import stocknixLogoIcon from '@/assets/stocknix-logo-icon.png';
-import entrepreneursImage from "@/assets/african-entrepreneur-tablet.png";
+import { AuthHero } from "@/components/auth/AuthHero";
 import { getDefaultRouteFromPerms, getPerms } from '@/lib/rolePermissions';
 
 // Schémas de validation
@@ -402,53 +402,7 @@ export default function AuthSimple() {
   // Interface principale d'authentification
   return (
     <div className="h-screen flex overflow-hidden">
-      {/* Left Side - Branding & Illustration (FIXED, no scroll) */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-primary via-blue-600 to-slate-900 p-12 flex-col justify-between overflow-hidden sticky top-0 h-screen">
-        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-transparent to-white/10"></div>
-
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 1px)',
-            backgroundSize: '40px 40px'
-          }}></div>
-        </div>
-
-        <div className="relative z-10 flex items-center justify-between">
-          <Link 
-            to="/" 
-            className="inline-flex items-center gap-2 text-white hover:text-blue-100 transition-colors group"
-          >
-            <div className="p-2 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors">
-              <ArrowLeft className="h-5 w-5" />
-            </div>
-            <span className="font-medium">Retour</span>
-          </Link>
-          <img src={stocknixLogoWhite} alt="Stocknix" className="h-10 w-auto object-contain" />
-        </div>
-
-        <div className="relative z-10 space-y-6">
-          <div className="space-y-3">
-            <h1 className="text-5xl font-bold text-white leading-tight">
-              Pilotez votre PME/TPE avec confiance
-            </h1>
-            <p className="text-lg text-blue-100">
-              Stock • Ventes • Paiements • Analytics
-            </p>
-          </div>
-        </div>
-
-        <div className="absolute right-0 top-0 bottom-0 w-3/5 overflow-hidden opacity-40">
-          <img 
-            src={entrepreneursImage} 
-            alt="Entrepreneurs africains" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div className="relative z-10 text-sm text-blue-100">
-          © 2025 Stocknix. Tous droits réservés.
-        </div>
-      </div>
+      <AuthHero />
 
       {/* Right Side - Auth Flow */}
       <div className="flex-1 flex flex-col justify-center p-4 sm:p-6 lg:p-8 auth-bg relative overflow-y-auto h-full pt-[calc(env(safe-area-inset-top)+4.5rem)] lg:pt-8">

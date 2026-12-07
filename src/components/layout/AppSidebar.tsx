@@ -149,7 +149,6 @@ export function AppSidebar() {
 
   const companyLabel = isEmployee ? (memberInfo?.company_name || 'Stocknix') : (settings?.company_name || 'Stocknix');
   const companyInitials = companyLabel.substring(0, 2).toUpperCase();
-  const planLabel = subStatus.planName === 'pro' ? 'Pro' : subStatus.planName === 'business' ? 'Business' : subStatus.planName === 'starter' ? 'Starter' : null;
   const trialPercent = Math.min(100, Math.max(0, (subStatus.trialDaysLeft / 30) * 100));
 
   const renderItem = (item: NavItem) => {
@@ -224,7 +223,7 @@ export function AppSidebar() {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-navigation-highlight text-[11px] font-semibold text-navigation-highlight-foreground">
                 {companyInitials}
               </span>
-              <span className="min-w-0 flex-1 text-left"><span className="block text-[10px] font-medium text-navigation-muted">Votre espace</span><span className="block truncate text-[13px] font-semibold">{companyLabel}</span></span>
+              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{companyLabel}</span>
               <ChevronsUpDown className="h-4 w-4 shrink-0 text-navigation-muted" />
             </Button>
           </div>
@@ -232,14 +231,14 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="gap-5 pb-5 navigation-scrollbar">
-        {ALL_GROUPS.map((group, groupIndex) => {
+        {ALL_GROUPS.map((group) => {
           if (!shouldShowGroup(group)) return null;
           const items = filterItems(group);
           if (items.length === 0) return null;
           return (
             <div key={group.label} className={cn('py-0.5', isCollapsed ? 'px-2' : 'px-3')}>
               {!isCollapsed && (
-                <div className="mb-2 flex items-center gap-2 px-2.5 pt-1 text-[10px] font-medium text-navigation-muted"><span className="font-mono text-navigation-highlight/70" aria-hidden="true">{String(groupIndex + 1).padStart(2, '0')}</span><span>{group.label}</span><span className="h-px flex-1 bg-navigation-border" aria-hidden="true" /></div>
+                <div className="mb-2 flex items-center gap-2 px-2.5 pt-1 text-[10px] font-medium text-navigation-muted"><span>{group.label}</span><span className="h-px flex-1 bg-navigation-border" aria-hidden="true" /></div>
               )}
               <SidebarMenu className="gap-1">
                 {items.map(item => (
@@ -270,11 +269,6 @@ export function AppSidebar() {
               >
                 Choisir une offre
               </NavLink>
-            </div>
-          ) : planLabel ? (
-            <div className="mb-2 flex items-center justify-between rounded-lg border border-navigation-border bg-navigation-surface px-3 py-2.5">
-              <p className="text-xs text-navigation-muted">Votre offre</p>
-              <p className="text-sm font-semibold text-navigation-foreground">{planLabel}</p>
             </div>
           ) : null
         )}

@@ -1,19 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  ArrowRight,
-  CalendarDays,
-  Check,
-  CheckCircle2,
-  Clock3,
-  CreditCard,
-  Crown,
-  Layers,
-  Loader2,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight, Check, CreditCard, Layers, Loader2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -27,13 +14,6 @@ import { usePaiementPro, type PaiementProPlan } from '@/hooks/usePaiementPro';
 import { PLAN_DEFS, SubscriptionPlansView } from '@/components/subscription/SubscriptionPlansView';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-
-const PLAN_LABELS: Record<string, string> = {
-  trial: 'Essai gratuit',
-  starter: 'Starter',
-  business: 'Business',
-  pro: 'Pro',
-};
 
 export default function MySubscription() {
   const { status, isLoading, refetch: refetchSub } = useSubscription();
@@ -77,13 +57,7 @@ export default function MySubscription() {
   };
 
   const isPaidActive = status.isActive && !status.isTrial;
-  const planLabel = PLAN_LABELS[status.planName ?? ''] ?? 'Premium';
   const currentPlan = PLAN_DEFS.find(plan => plan.id === status.planName);
-  const endDate = status.subscriptionEnd?.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
 
   if (isLoading) {
     return (
@@ -95,86 +69,6 @@ export default function MySubscription() {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-5 pb-4 sm:space-y-6">
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-        <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-accent/70 blur-3xl" />
-
-        <div className="relative p-5 sm:p-7 lg:p-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-brand sm:h-14 sm:w-14">
-                {isPaidActive ? <Crown className="h-6 w-6" /> : <Sparkles className="h-6 w-6" />}
-              </div>
-              <div className="space-y-2">
-                <Badge
-                  variant="secondary"
-                  className={`w-fit rounded-full border px-3 py-1 font-medium ${
-                    status.isExpired
-                      ? 'border-destructive/20 bg-destructive/10 text-destructive'
-                      : status.isTrial
-                        ? 'border-primary/15 bg-primary/10 text-primary'
-                        : 'border-success/20 bg-success/10 text-success'
-                  }`}
-                >
-                  {isPaidActive ? 'Abonnement actif' : status.isTrial ? 'Essai en cours' : 'Essai terminé'}
-                </Badge>
-                <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-                  {isPaidActive
-                    ? `Votre formule ${planLabel} est active`
-                    : status.isTrial
-                      ? 'Tout Stocknix, à découvrir librement'
-                      : 'Choisissez la formule qui vous convient'}
-                </h2>
-                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {isPaidActive
-                    ? 'Votre espace est prêt. Gérez vos ventes, votre stock et votre équipe sans interruption.'
-                    : status.isTrial
-                      ? 'Explorez toutes les fonctionnalités pendant votre essai, puis choisissez votre formule quand vous êtes prêt.'
-                      : 'Retrouvez vos outils de gestion en choisissant une formule adaptée à votre activité.'}
-                </p>
-              </div>
-            </div>
-
-            <Button variant="outline" className="w-full shrink-0 gap-2 rounded-xl md:w-auto" onClick={() => setEditing(true)}>
-              <Layers className="h-4 w-4" />
-              Gérer mes modules
-            </Button>
-          </div>
-
-          <div className="mt-6 grid gap-3 border-t border-border pt-5 sm:grid-cols-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                {status.isTrial ? <Clock3 className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{status.isTrial ? 'Temps restant' : 'Formule'}</p>
-                <p className="text-sm font-semibold">
-                  {status.isTrial ? `${status.trialDaysLeft} jour${status.trialDaysLeft > 1 ? 's' : ''}` : planLabel}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <CalendarDays className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{status.isTrial ? "Fin de l’essai" : 'Prochaine échéance'}</p>
-                <p className="text-sm font-semibold">{endDate ?? 'Aucune échéance'}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Engagement</p>
-                <p className="text-sm font-semibold">Aucun, annulez à tout moment</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {isPaidActive ? (
         <section className="grid gap-5 lg:grid-cols-[1fr_320px]">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
@@ -220,6 +114,17 @@ export default function MySubscription() {
           }
         />
       )}
+
+      <div className="flex justify-end">
+        <Button
+          variant="outline"
+          className="gap-2 rounded-xl text-muted-foreground"
+          onClick={() => setEditing(true)}
+        >
+          <Layers className="h-4 w-4" />
+          Gérer mes modules
+        </Button>
+      </div>
 
       <Dialog open={editing} onOpenChange={setEditing}>
         <DialogContent className="max-w-md rounded-2xl p-5 sm:p-6">

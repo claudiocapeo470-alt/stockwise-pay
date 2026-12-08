@@ -21,7 +21,7 @@ export default function Tarifs() {
   };
 
   return (
-    <div className="h-[100dvh] overflow-hidden bg-background flex flex-col">
+    <div className="min-h-[100dvh] overflow-x-hidden bg-background flex flex-col">
       <header className="shrink-0 px-4 pt-4 pb-2 flex items-center justify-between">
         <Button variant="ghost" size="icon" className="rounded-full" onClick={() => navigate("/")} aria-label="Retour">
           <ChevronLeft className="h-5 w-5" />
@@ -38,7 +38,7 @@ export default function Tarifs() {
         </div>
       )}
 
-      <main className="flex-1 min-h-0 px-4 pb-6 mx-auto w-full max-w-md">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 sm:px-6">
         <SubscriptionPlansView
           loadingPlan={loadingPlan}
           ctaLabel={isExpired ? "Réactiver" : user ? "S'abonner" : "Créer un compte"}

@@ -78,8 +78,15 @@ const formatPrice = (value: number) => new Intl.NumberFormat('fr-FR').format(val
 export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabel = 'Commencer', note }: Props) {
   const { prices, isLoading } = useSubscriptionPricing();
   const [selected, setSelected] = useState<PaiementProPlan>('business');
-  const plan = PLAN_DEFS.find(p => p.id === selected)!;
+  const plan = PLAN_DEFS.find(p => p.id === selected) ?? PLAN_DEFS[0];
   const amount = prices?.[selected] ?? 0;
+  const disabled = loadingPlan !== null || isLoading;
+  const subscribeToPlan = (id: PaiementProPlan) => {
+    if (disabled) return;
+    setSelected(id);
+    onSubscribe(id, prices?.[id] ?? 0);
+  };
+  if (!plan) return null;
   const SelectedIcon = plan.icon;
 
   return (
@@ -104,12 +111,14 @@ export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabe
           const active = item.id === selected;
           const price = prices?.[item.id] ?? 0;
           return (
-            <button
+            <Button
               key={item.id}
               type="button"
+              variant="outline"
               aria-pressed={active}
+              disabled={disabled}
               onClick={() => setSelected(item.id)}
-              className={`relative rounded-xl border px-2 py-3 text-center transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/15 ${
+              className={`relative h-auto flex-col gap-0 whitespace-normal rounded-xl border px-2 py-3 text-center transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/15 ${
                 active
                   ? 'border-primary bg-primary text-primary-foreground shadow-brand'
                   : 'border-border bg-card text-foreground shadow-xs'
@@ -120,7 +129,7 @@ export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabe
               <p className={`mt-1 text-[11px] ${active ? 'text-primary-foreground/75' : 'text-muted-foreground'}`}>
                 {isLoading ? '…' : `${formatPrice(price)} XOF`}
               </p>
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -157,6 +166,15 @@ export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabe
             </div>
           ))}
         </div>
+        <Button
+          className="mt-6 h-12 w-full gap-2 whitespace-normal rounded-xl"
+          disabled={disabled}
+          loading={loadingPlan === selected}
+          onClick={() => subscribeToPlan(selected)}
+        >
+          {ctaLabel} {plan.name}
+          {loadingPlan !== selected && <ArrowRight className="h-4 w-4" />}
+        </Button>
       </div>
 
       {/* Comparaison complète sur tablette et ordinateur */}
@@ -166,11 +184,8 @@ export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabe
           const price = prices?.[item.id] ?? 0;
           const PlanIcon = item.icon;
           return (
-            <button
+            <div
               key={item.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setSelected(item.id)}
               className={`group relative flex flex-col rounded-2xl border p-5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/15 lg:p-6 ${
                 active
                   ? 'border-primary bg-card shadow-medium ring-1 ring-primary'
@@ -204,11 +219,17 @@ export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabe
                   </div>
                 ))}
               </div>
-              <div className={`mt-6 flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium ${active ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground'}`}>
-                {active ? 'Formule sélectionnée' : 'Choisir cette formule'}
-                {active ? <Check className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-              </div>
-            </button>
+              <Button
+                variant={active ? 'default' : 'secondary'}
+                className="mt-6 h-auto min-h-11 w-full justify-between whitespace-normal rounded-lg px-3 py-2.5 text-left text-sm font-medium"
+                disabled={disabled}
+                loading={loadingPlan === item.id}
+                onClick={() => subscribeToPlan(item.id)}
+              >
+                {ctaLabel} {item.name}
+                {loadingPlan !== item.id && <ArrowRight className="h-4 w-4" />}
+              </Button>
+            </div>
           );
         })}
       </div>
@@ -217,8 +238,8 @@ export function SubscriptionPlansView({ onSubscribe, loadingPlan = null, ctaLabe
         <Button
           size="lg"
           className="h-12 w-full gap-2 rounded-xl font-semibold"
-          disabled={loadingPlan !== null || isLoading}
-          onClick={() => onSubscribe(selected, amount)}
+          disabled={disabled}
+          onClick={() => subscribeToPlan(selected)}
         >
           {loadingPlan === selected ? (
             <Loader2 className="h-4 w-4 animate-spin" />

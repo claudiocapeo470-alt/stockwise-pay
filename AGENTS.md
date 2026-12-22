@@ -7,3 +7,4 @@
 - Keep the desktop authentication illustration in AuthHero so presentation changes remain separate from the authentication flow.
 
 - Scope navigation colors to `navigation` tokens in AppSidebar and BottomNav so navigation redesigns do not alter page themes or admin navigation.
+- Keep public-home presentation and color overrides scoped to `stocknix-home`; its static product preview must not query tenant data, so marketing changes stay isolated from operational screens.

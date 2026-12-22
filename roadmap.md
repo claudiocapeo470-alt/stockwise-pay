@@ -29,3 +29,5 @@
 - [x] Refaire la barre latérale PC et le tableau de bord mobile dans un style minimaliste ; accès et données inchangés ; contrôles isolés à 320, 390, 790 et 1440 px sans débordement ni erreur. Vérification en session réelle indisponible (connexion au Supabase externe non accessible).
 
 - [ ] Remplacer le style de navigation par une barre latérale anthracite et un dock mobile contrasté, sans modifier les accès.
+
+- [x] Refaire l’accueil public dans le style Upwize, conserver les liens ; vérifié à 320, 390, 790 et 1440 px sans débordement ni erreur navigateur.

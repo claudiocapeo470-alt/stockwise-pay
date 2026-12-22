@@ -33,6 +33,12 @@ export default {
 				'4xl': ['32px', { lineHeight: '1.2' }],
 			},
 			colors: {
+                landing: {
+                    on: 'hsl(var(--landing-on) / <alpha-value>)',
+                    ink: 'hsl(var(--landing-ink) / <alpha-value>)',
+                    mint: 'hsl(var(--landing-mint) / <alpha-value>)',
+                    line: 'hsl(var(--landing-line))',
+                },
                 navigation: {
                     DEFAULT: 'hsl(var(--navigation))',
                     foreground: 'hsl(var(--navigation-foreground))',
